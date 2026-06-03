@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --border-color: #09090b;
+  --card-bg: #ffffff;
+  --shadow-color: #09090b;
+  --accent-color: #6366f1; /* Indigo-500 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #f4f4f5;
+    --border-color: #f4f4f5;
+    --card-bg: #18181b;
+    --shadow-color: #f4f4f5;
+    --accent-color: #818cf8; /* Indigo-400 */
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Neo-Minimalism premium classes */
+.neo-border {
+  border: 2px solid var(--border-color);
+}
+
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+}
+
+.neo-shadow-hover {
+  box-shadow: 6px 6px 0px 0px var(--shadow-color);
+}
+
+.neo-shadow-active {
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
+.neo-shadow-lg {
+  box-shadow: 6px 6px 0px 0px var(--shadow-color);
+}
+
+.neo-btn {
+  border: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--shadow-color);
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
+.neo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.neo-card {
+  border: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-input {
+  border: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-input:focus {
+  outline: none;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+}
+
+/* Slide in animation */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border: 2px solid var(--background);
+  border-radius: 9999px;
+}
