@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import TaskManager from "@/components/TaskManager";
-import { CheckSquare, Info, Github, Cpu, Layout, Save } from "lucide-react";
+import { CheckSquare, Github } from "lucide-react";
 
 export default function Home() {
   return (
@@ -23,14 +24,22 @@ export default function Home() {
             </div>
           </div>
           
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center neo-btn hover:bg-zinc-50 dark:hover:bg-zinc-800"
-          >
-            <Github size={18} />
-          </a>
+          <nav className="flex items-center gap-2">
+            <Link
+              href="/poke-searcher"
+              className="flex items-center gap-1.5 px-3 h-9 text-xs font-bold uppercase tracking-wider neo-btn hover:bg-zinc-50 dark:hover:bg-zinc-800"
+            >
+              🔍 Pokédex
+            </Link>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-9 w-9 items-center justify-center neo-btn hover:bg-zinc-50 dark:hover:bg-zinc-800"
+            >
+              <Github size={18} />
+            </a>
+          </nav>
         </div>
       </header>
 
